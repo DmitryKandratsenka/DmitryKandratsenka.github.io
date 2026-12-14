@@ -22,6 +22,42 @@ import { SpoonbillArch } from '@/components/diagrams/SpoonbillArch';
 import { FederationDiagram } from '@/components/diagrams/FederationDiagram';
 import { RtlDemo } from '@/components/diagrams/RtlDemo';
 
+/* Faint network lines, the same drawing as the LinkedIn cover. */
+const NET_POINTS = [
+  [40, 50], [150, 140], [120, 300], [50, 450], [290, 60], [250, 230], [380, 330], [320, 520],
+  [480, 160], [520, 470], [10, 250], [430, 20], [200, 600],
+] as const;
+const NET_EDGES = [
+  [0, 1], [1, 2], [2, 3], [1, 4], [1, 5], [5, 6], [6, 7], [4, 8], [6, 8], [6, 9], [2, 5], [0, 10],
+  [10, 2], [4, 11], [3, 7], [3, 12],
+] as const;
+
+function HeroNetwork() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <svg className="hero-net absolute left-0 top-0 h-[640px] w-[560px] opacity-60 sm:opacity-100" viewBox="0 0 560 640">
+        {NET_EDGES.map(([a, b]) => (
+          <line
+            key={`${a}-${b}`}
+            x1={NET_POINTS[a][0]}
+            y1={NET_POINTS[a][1]}
+            x2={NET_POINTS[b][0]}
+            y2={NET_POINTS[b][1]}
+            stroke="currentColor"
+            strokeOpacity="0.13"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {NET_POINTS.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i % 3 ? 2.2 : 3.2} fill="currentColor" fillOpacity={i % 3 ? 0.4 : 0.7} />
+        ))}
+      </svg>
+      <div className="hero-glow absolute inset-0" />
+    </div>
+  );
+}
+
 function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
   return (
     <div data-reveal className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-4">
@@ -46,44 +82,81 @@ export default function Home() {
 
   return (
     <>
-      {/* ───────────── Hero ───────────── */}
-      <section className="mx-auto max-w-6xl px-5 pb-8 pt-14 md:px-8 md:pb-12 md:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      {/* ───────────── Hero ─────────────
+          Same look as the LinkedIn cover and the share card: a navy panel,
+          a faint network on the left, a purple diagonal in the corner. */}
+      <section className="mx-auto max-w-6xl px-5 pb-8 pt-8 md:px-8 md:pb-12 md:pt-14">
+        <div className="hero-panel relative -mx-2 overflow-hidden rounded-3xl border border-line px-4 py-9 sm:mx-0 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+          <HeroNetwork />
+          <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
             <p
-              className="rise mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 py-1 pl-1 pr-3.5 text-[12px] text-fg-muted"
+              className="rise flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-fg-muted sm:text-[13px]"
               style={{ ['--i' as string]: 0 }}
             >
-              <span className="relative shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/avatar.jpg"
-                  alt={profile.name}
-                  width={28}
-                  height={28}
-                  className="size-7 rounded-full object-cover ring-1 ring-line-strong"
-                />
-                <span
-                  className="absolute -bottom-px -right-px size-2 rounded-full bg-ok ring-2 ring-bg"
-                  aria-hidden
-                />
-              </span>
-              {profile.location} · {profile.availability}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/avatar.jpg"
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 rounded-full object-cover ring-1 ring-line-strong"
+              />
+              {profile.name}
             </p>
             <h1
-              className="rise text-[38px] font-semibold leading-[1.04] tracking-[-0.035em] text-fg [text-wrap:balance] sm:text-[44px] lg:text-[52px]"
+              className="rise mt-5 text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-fg [text-wrap:balance] sm:text-[56px] lg:text-[60px]"
               style={{ ['--i' as string]: 1 }}
             >
-              {profile.headline}.
-              <span className="block text-fg-muted [text-wrap:balance]">{profile.headlineFocus.join(', ')}.</span>
+              {profile.headline}
             </h1>
             <p
-              className="rise mt-6 max-w-[52ch] text-[16px] leading-relaxed text-fg-muted md:text-[17px]"
+              className="rise mt-4 max-w-[36ch] text-[18px] leading-snug text-fg/85 [text-wrap:balance] sm:text-[21px]"
               style={{ ['--i' as string]: 2 }}
             >
-              {profile.intro}
+              {profile.tagline}
             </p>
-            <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ['--i' as string]: 3 }}>
+            <p
+              className="rise mt-3 max-w-[52ch] text-[15px] leading-relaxed text-fg-muted sm:text-[16px]"
+              style={{ ['--i' as string]: 2 }}
+            >
+              {profile.heroIntro}
+            </p>
+            <div className="rise" style={{ ['--i' as string]: 3 }}>
+              <span className="mt-7 block h-[5px] w-14 rounded-full bg-accent" aria-hidden />
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus">
+                {profile.focus.map((f) => (
+                  <li
+                    key={f}
+                    className="rounded-lg border border-line-strong bg-surface/50 px-3 py-1.5 text-[13px] text-fg-muted sm:text-[14px]"
+                  >
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              {/* Employers stay together: a phone breaks before "ex-Microsoft", never before "ex-Reddit". */}
+              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold text-fg sm:text-[15px]">
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  {profile.highlights[0]}
+                  <span className="text-accent" aria-hidden>
+                    ·
+                  </span>
+                </span>
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  {profile.highlights.slice(1).map((h, i) => (
+                    <span key={h} className="flex items-center gap-3">
+                      {i > 0 && (
+                        <span className="text-accent" aria-hidden>
+                          ·
+                        </span>
+                      )}
+                      {h}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            </div>
+            <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ ['--i' as string]: 4 }}>
               <a
                 href={`mailto:${profile.email}`}
                 className="press nudge-on-hover inline-flex h-10 items-center gap-2 rounded-lg bg-fg px-4 text-[14px] font-medium text-bg transition-opacity duration-200 hover:opacity-90"
@@ -115,6 +188,10 @@ export default function Home() {
                 <GithubLogo size={18} />
               </a>
             </div>
+            <p className="rise mt-5 flex items-center gap-2 text-[12.5px] text-fg-faint" style={{ ['--i' as string]: 5 }}>
+              <span className="size-2 rounded-full bg-ok" aria-hidden />
+              {profile.location} · {profile.availability}
+            </p>
           </div>
 
           <div className="rise" style={{ ['--i' as string]: 3 }}>
@@ -122,6 +199,7 @@ export default function Home() {
             <p className="mt-3 px-1 text-[11.5px] text-fg-faint">
               A replay of one run of my developer lane. The stages are real; the ticket is an example.
             </p>
+          </div>
           </div>
         </div>
 
@@ -216,7 +294,7 @@ export default function Home() {
               <Spotlight
                 key={cs.slug}
                 as="article"
-                className={`group rounded-2xl border border-line bg-bg-raised ${wide ? 'md:col-span-2' : ''}`}
+                className={`group min-w-0 rounded-2xl border border-line bg-bg-raised ${wide ? 'md:col-span-2' : ''}`}
               >
                 <Link
                   href={`/work/${cs.slug}/`}

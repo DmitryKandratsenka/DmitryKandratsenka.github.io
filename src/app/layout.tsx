@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: `%s · ${profile.name}`,
   },
   description:
-    'Product engineer: frontend, fullstack, AI. Ex-Microsoft Principal developer who designs agent systems that build and ship production software.',
+    'Principal Product Engineer: React, TypeScript, Node.js and AI agent systems that ship production software. Ex-Microsoft, ex-Reddit.',
   openGraph: {
     type: 'website',
     title: `${profile.name} · Principal Product Engineer`,

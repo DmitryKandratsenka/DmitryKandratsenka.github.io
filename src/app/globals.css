@@ -112,6 +112,29 @@
     fill 220ms ease !important;
 }
 
+/* Hero panel: the LinkedIn cover's navy and purple, per theme. */
+.hero-panel {
+  background: linear-gradient(115deg, #161c2f 0%, #131829 55%, #12162a 100%);
+  color-scheme: dark;
+}
+.hero-net {
+  color: #9a9bff;
+}
+.hero-glow {
+  background: linear-gradient(35deg, rgb(110 98 230 / 0.38) 0%, transparent 32%);
+  clip-path: polygon(0 62%, 26% 100%, 0 100%);
+}
+[data-theme='light'] .hero-panel {
+  background: linear-gradient(115deg, #eef0fb 0%, #f4f5fc 55%, #f7f7fc 100%);
+  color-scheme: light;
+}
+[data-theme='light'] .hero-net {
+  color: #4f52c4;
+}
+[data-theme='light'] .hero-glow {
+  background: linear-gradient(35deg, rgb(79 82 196 / 0.16) 0%, transparent 32%);
+}
+
 /* A pressable thing confirms the press. */
 .press {
   transition: transform 160ms var(--ease-out-strong);

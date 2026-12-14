@@ -22,7 +22,7 @@ const html = `<!doctype html>
 <html><head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block" rel="stylesheet">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: ${W}px; height: ${H}px; background: #0b0c0f; overflow: hidden; }
@@ -33,27 +33,18 @@ const html = `<!doctype html>
     background-size: 28px 28px; background-position: 14px 14px;
     -webkit-mask-image: radial-gradient(ellipse 75% 85% at 85% 30%, #000 20%, transparent 75%);
   }
-  .card { position: absolute; inset: 0; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; }
-  .badge {
-    width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
-    border: 1.5px solid rgb(255 255 255 / 0.13); background: #14151a;
-    font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 19px; color: #ecedf0;
-    margin-bottom: 44px;
-  }
-  h1 { font-weight: 600; font-size: 80px; line-height: 1.05; letter-spacing: -0.035em; color: #ecedf0; }
-  .role { margin-top: 18px; font-weight: 500; font-size: 42px; letter-spacing: -0.02em; color: #8689e9; }
-  .stack { margin-top: 34px; font-weight: 400; font-size: 27px; letter-spacing: -0.005em; color: #9b9da6; }
-  .stack + .stack { margin-top: 10px; }
-  .stack span { color: #63656e; padding: 0 10px; }
+  .card { position: absolute; inset: 0; padding: 0 64px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-weight: 600; font-size: 108px; line-height: 1.02; letter-spacing: -0.04em; color: #ecedf0; white-space: nowrap; }
+  .role { margin-top: 22px; font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -0.025em; color: #8689e9; white-space: nowrap; }
+  .stack { margin-top: 44px; font-weight: 400; font-size: 42px; letter-spacing: -0.01em; color: #a3a5ae; white-space: nowrap; }
+  .stack span { color: #6b6d76; padding: 0 12px; }
 </style></head>
 <body>
   <div class="dots"></div>
   <div class="card">
-    <div class="badge">DK</div>
     <h1>Dzmitry Kandratsenka</h1>
     <div class="role">Principal Product Engineer</div>
-    <div class="stack">React<span>·</span>TypeScript<span>·</span>Node.js</div>
-    <div class="stack">ex-Microsoft<span>·</span>ex-Reddit</div>
+    <div class="stack">ex-Microsoft<span>·</span>ex-Reddit<span>·</span>React<span>·</span>TypeScript</div>
   </div>
 </body></html>`;
 
@@ -61,9 +52,22 @@ const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromiu
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 await page.setContent(html, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
-const loaded = await page.evaluate(() => document.fonts.check("600 80px 'Geist'"));
+const loaded = await page.evaluate(() => document.fonts.check("600 108px 'Geist'"));
 if (!loaded) {
   console.error('Geist did not load; refusing to write a card in a fallback font.');
+  process.exit(1);
+}
+// Read at ~530 px wide in LinkedIn's Featured card, so lines are big; none may overflow.
+const overflow = await page.evaluate((w) =>
+  [...document.querySelectorAll('h1, .role, .stack')]
+    .map((el) => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return { t: el.textContent, right: Math.ceil(r.getBoundingClientRect().right) };
+    })
+    .filter((l) => l.right > w - 64), W);
+if (overflow.length) {
+  console.error('Lines run past the right margin:', overflow);
   process.exit(1);
 }
 const png = await page.screenshot({ type: 'png' });

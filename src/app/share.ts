@@ -12,6 +12,6 @@ export const shareImage = {
   url: '/og.png',
   width: 1200,
   height: 627,
-  alt: `${profile.name}, Product engineer: Frontend, Fullstack, AI`,
+  alt: `${profile.name}, Principal Product Engineer: React, TypeScript, Node.js. Ex-Microsoft, ex-Reddit.`,
   type: 'image/png',
 };

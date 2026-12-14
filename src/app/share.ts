@@ -10,9 +10,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dmitrykandr
  * included, so such a page spreads this back in.
  */
 export const shareImage = {
-  url: '/og-a5da7a74.png',
+  url: '/og-2f4294d6.png',
   width: 1200,
   height: 627,
-  alt: `${profile.name}, Principal Product Engineer. Ex-Microsoft, ex-Reddit. React, TypeScript.`,
+  alt: `${profile.name}, Principal Product Engineer, ex-Microsoft, ex-Reddit. React, TypeScript, Node.js.`,
   type: 'image/png',
 };

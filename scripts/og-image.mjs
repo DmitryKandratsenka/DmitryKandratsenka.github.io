@@ -36,15 +36,19 @@ const html = `<!doctype html>
   .card { position: absolute; inset: 0; padding: 0 64px; display: flex; flex-direction: column; justify-content: center; }
   h1 { font-weight: 600; font-size: 108px; line-height: 1.02; letter-spacing: -0.04em; color: #ecedf0; white-space: nowrap; }
   .role { margin-top: 22px; font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -0.025em; color: #8689e9; white-space: nowrap; }
-  .stack { margin-top: 44px; font-weight: 400; font-size: 42px; letter-spacing: -0.01em; color: #a3a5ae; white-space: nowrap; }
-  .stack span { color: #6b6d76; padding: 0 12px; }
+  .ex { margin-top: 6px; font-weight: 500; font-size: 54px; line-height: 1.15; letter-spacing: -0.02em; color: #8689e9; white-space: nowrap; }
+  .ex span, .stack span { padding: 0 12px; }
+  .ex span { color: #5f62b8; }
+  .stack { margin-top: 40px; font-weight: 400; font-size: 42px; letter-spacing: -0.01em; color: #a3a5ae; white-space: nowrap; }
+  .stack span { color: #6b6d76; }
 </style></head>
 <body>
   <div class="dots"></div>
   <div class="card">
     <h1>Dzmitry Kandratsenka</h1>
     <div class="role">Principal Product Engineer</div>
-    <div class="stack">ex-Microsoft<span>·</span>ex-Reddit<span>·</span>React<span>·</span>TypeScript</div>
+    <div class="ex">ex-Microsoft<span>·</span>ex-Reddit</div>
+    <div class="stack">React<span>·</span>TypeScript<span>·</span>Node.js</div>
   </div>
 </body></html>`;
 
@@ -59,7 +63,7 @@ if (!loaded) {
 }
 // Read at ~530 px wide in LinkedIn's Featured card, so lines are big; none may overflow.
 const overflow = await page.evaluate((w) =>
-  [...document.querySelectorAll('h1, .role, .stack')]
+  [...document.querySelectorAll('h1, .role, .ex, .stack')]
     .map((el) => {
       const r = document.createRange();
       r.selectNodeContents(el);

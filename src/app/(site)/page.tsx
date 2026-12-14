@@ -111,10 +111,16 @@ export default function Home() {
               {profile.headline}
             </h1>
             <p
-              className="rise mt-4 max-w-[36ch] text-[18px] leading-snug text-fg-muted [text-wrap:balance] sm:text-[21px]"
+              className="rise mt-4 max-w-[36ch] text-[18px] leading-snug text-fg/85 [text-wrap:balance] sm:text-[21px]"
               style={{ ['--i' as string]: 2 }}
             >
               {profile.tagline}
+            </p>
+            <p
+              className="rise mt-3 max-w-[52ch] text-[15px] leading-relaxed text-fg-muted sm:text-[16px]"
+              style={{ ['--i' as string]: 2 }}
+            >
+              {profile.heroIntro}
             </p>
             <div className="rise" style={{ ['--i' as string]: 3 }}>
               <span className="mt-7 block h-[5px] w-14 rounded-full bg-accent" aria-hidden />
@@ -128,17 +134,26 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              {/* Employers stay together: a phone breaks before "ex-Microsoft", never before "ex-Reddit". */}
               <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold text-fg sm:text-[15px]">
-                {profile.highlights.map((h, i) => (
-                  <span key={h} className="flex items-center gap-3 whitespace-nowrap">
-                    {h}
-                    {i < profile.highlights.length - 1 && (
-                      <span className="text-accent" aria-hidden>
-                        ·
-                      </span>
-                    )}
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  {profile.highlights[0]}
+                  <span className="text-accent" aria-hidden>
+                    ·
                   </span>
-                ))}
+                </span>
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  {profile.highlights.slice(1).map((h, i) => (
+                    <span key={h} className="flex items-center gap-3">
+                      {i > 0 && (
+                        <span className="text-accent" aria-hidden>
+                          ·
+                        </span>
+                      )}
+                      {h}
+                    </span>
+                  ))}
+                </span>
               </p>
             </div>
             <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ ['--i' as string]: 4 }}>
@@ -279,7 +294,7 @@ export default function Home() {
               <Spotlight
                 key={cs.slug}
                 as="article"
-                className={`group rounded-2xl border border-line bg-bg-raised ${wide ? 'md:col-span-2' : ''}`}
+                className={`group min-w-0 rounded-2xl border border-line bg-bg-raised ${wide ? 'md:col-span-2' : ''}`}
               >
                 <Link
                   href={`/work/${cs.slug}/`}

@@ -48,7 +48,7 @@ const html = `<!doctype html>
   .text { position: absolute; inset: 0; padding: 0 60px; display: flex; flex-direction: column; justify-content: center; }
   .name { font-size: 26px; font-weight: 700; letter-spacing: 0.08em; color: #aab0c4; }
   h1 { margin-top: 14px; font-size: 72px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; white-space: nowrap; }
-  .sub { margin-top: 14px; font-size: 36px; color: #d4d8e4; white-space: nowrap; letter-spacing: -0.01em; }
+  .sub { margin-top: 14px; max-width: 1000px; font-size: 36px; line-height: 1.3; color: #d4d8e4; letter-spacing: -0.01em; text-wrap: balance; }
   .bar { margin-top: 30px; width: 84px; height: 7px; border-radius: 4px; background: #7c6cf0; }
   .chips { margin-top: 30px; display: flex; gap: 14px; }
   .chips span {
@@ -64,7 +64,7 @@ const html = `<!doctype html>
   <div class="text">
     <div class="name">DZMITRY KANDRATSENKA</div>
     <h1>Principal Product Engineer</h1>
-    <div class="sub">Building scalable products &amp; engineering systems.</div>
+    <div class="sub">I design AI agent systems that build and ship production software.</div>
     <div class="bar"></div>
     <div class="chips">${CHIPS.map((c) => `<span>${c}</span>`).join('')}</div>
     <div class="meta">12+ years experience<i>·</i>ex-Microsoft<i>·</i>ex-Reddit</div>

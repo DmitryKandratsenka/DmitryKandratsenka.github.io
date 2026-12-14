@@ -14,6 +14,7 @@ import {
   ventures,
 } from '@/content/profile';
 import { CvToolbar } from './CvToolbar';
+import { shareImage } from '@/app/share';
 import { Rich } from '@/components/Rich';
 import './cv.css';
 
@@ -30,6 +31,13 @@ export const metadata: Metadata = {
   title: 'CV',
   description: `${profile.name}: CV`,
   alternates: { canonical: '/cv/' },
+  openGraph: {
+    type: 'profile',
+    title: `${profile.name} · CV`,
+    description: 'Product engineer: frontend, fullstack, AI. Experience, skills and education.',
+    url: '/cv/',
+    images: [shareImage],
+  },
 };
 
 /* Icons, drawn to match the original's simple line glyphs. */

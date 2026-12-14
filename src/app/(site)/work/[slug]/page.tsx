@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { caseStudies, type CaseStudySlug } from '@/content/profile';
+import { shareImage } from '@/app/share';
 
 export const dynamicParams = false;
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: cs.title,
     description: cs.summary,
     alternates: { canonical: `/work/${cs.slug}/` },
-    openGraph: { title: cs.title, description: cs.summary },
+    openGraph: { title: cs.title, description: cs.summary, url: `/work/${cs.slug}/`, images: [shareImage] },
   };
 }
 

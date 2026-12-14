@@ -10,8 +10,11 @@
 export const profile = {
   name: 'Dzmitry Kandratsenka',
   shortName: 'Dzmitry',
-  headline: 'Product engineer',
-  headlineFocus: ['Frontend', 'Fullstack', 'AI'],
+  headline: 'Principal Product Engineer',
+  tagline: 'Building scalable products & engineering systems.',
+  /** Hero chips; the LinkedIn cover and the share card carry the same four. */
+  focus: ['Frontend', 'Full-stack', 'Architecture', 'AI-assisted development'],
+  highlights: ['12+ years experience', 'ex-Microsoft', 'ex-Reddit'],
   cvTitle: 'Product Engineer · Frontend, Fullstack, AI',
   location: 'Porto, Portugal',
   availability: 'Remote · Lisbon time (UTC+0)',

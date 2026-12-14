@@ -108,13 +108,14 @@ export const Pipeline = memo(function Pipeline() {
       {/* Title bar */}
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div className="flex items-center gap-2 font-mono text-[11px] text-fg-muted">
-          <span className="text-fg">fleet</span>
-          <span className="text-fg-faint">/</span>
-          <span>spoonbill</span>
+          {/* "fleet /" drops on phones so the bar stays on one line. */}
+          <span className="hidden text-fg sm:inline">fleet</span>
+          <span className="hidden text-fg-faint sm:inline">/</span>
+          <span className="text-fg sm:text-fg-muted">spoonbill</span>
           <span className="text-fg-faint">/</span>
           <span>developer</span>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] text-fg-muted">
+        <div className="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] text-fg-muted">
           <span className="relative flex size-1.5">
             {!reduced && !done && (
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60" />

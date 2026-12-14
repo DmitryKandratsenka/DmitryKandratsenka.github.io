@@ -116,12 +116,6 @@ export default function Home() {
             >
               {profile.tagline}
             </p>
-            <p
-              className="rise mt-3 max-w-[52ch] text-[15px] leading-relaxed text-fg-muted sm:text-[16px]"
-              style={{ ['--i' as string]: 2 }}
-            >
-              {profile.heroIntro}
-            </p>
             <div className="rise" style={{ ['--i' as string]: 3 }}>
               <span className="mt-7 block h-[5px] w-14 rounded-full bg-accent" aria-hidden />
               <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus">

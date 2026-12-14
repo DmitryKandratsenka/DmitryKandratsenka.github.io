@@ -64,7 +64,7 @@ const html = `<!doctype html>
   <div class="text">
     <div class="name">DZMITRY KANDRATSENKA</div>
     <h1>Principal Product Engineer</h1>
-    <div class="sub">I design AI agent systems that build and ship production software.</div>
+    <div class="sub">Building scalable products &amp; engineering systems.</div>
     <div class="bar"></div>
     <div class="chips">${CHIPS.map((c) => `<span>${c}</span>`).join('')}</div>
     <div class="meta">12+ years experience<i>·</i>ex-Microsoft<i>·</i>ex-Reddit</div>

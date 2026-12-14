@@ -1,13 +1,19 @@
-// Renders the link-preview card (LinkedIn, Slack, X) to public/og.png.
+// Renders the link-preview card (LinkedIn, Slack, X) to public/og-<hash>.png.
 //   npm run og:image
 // 1200x627 is LinkedIn's 1.91:1. The PNG is committed, so the static export
 // serves it without a browser in the build. Re-run it when the name, role or
 // theme colours change. Needs network once, for the Geist font.
+// The name carries a hash of the image: LinkedIn caches previews by image URL,
+// so a changed card must get a new URL. The script removes the old file and
+// points src/app/share.ts at the new one.
+import { createHash } from 'node:crypto';
+import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = new URL('../', import.meta.url).pathname;
-const FILE = join(ROOT, 'public', 'og.png');
+const PUBLIC = join(ROOT, 'public');
+const SHARE = join(ROOT, 'src', 'app', 'share.ts');
 const W = 1200;
 const H = 627;
 
@@ -60,6 +66,18 @@ if (!loaded) {
   console.error('Geist did not load; refusing to write a card in a fallback font.');
   process.exit(1);
 }
-await page.screenshot({ path: FILE, type: 'png' });
+const png = await page.screenshot({ type: 'png' });
 await browser.close();
-console.log(`Wrote ${FILE} (${W}x${H})`);
+const name = `og-${createHash('sha256').update(png).digest('hex').slice(0, 8)}.png`;
+for (const f of await readdir(PUBLIC)) {
+  if (/^og(-[0-9a-f]{8})?\.png$/.test(f) && f !== name) await unlink(join(PUBLIC, f));
+}
+await writeFile(join(PUBLIC, name), png);
+const share = await readFile(SHARE, 'utf8');
+const next = share.replace(/url: '\/og(-[0-9a-f]{8})?\.png'/, `url: '/${name}'`);
+if (!next.includes(`/${name}'`)) {
+  console.error(`Could not point ${SHARE} at /${name}; update shareImage.url by hand.`);
+  process.exit(1);
+}
+await writeFile(SHARE, next);
+console.log(`Wrote public/${name} (${W}x${H}) and pointed shareImage at it`);

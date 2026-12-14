@@ -2,12 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { profile } from '@/content/profile';
+import { SITE_URL, shareImage } from './share';
 import './globals.css';
 
 const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kandratsenka.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,8 +21,9 @@ export const metadata: Metadata = {
     title: `${profile.name} · Product engineer`,
     description: 'Frontend, fullstack, AI. Case studies, experience and CV.',
     url: SITE_URL,
+    images: [shareImage],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: [shareImage] },
   alternates: { canonical: '/' },
 };
 

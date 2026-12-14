@@ -36,7 +36,8 @@ const html = `<!doctype html>
   }
   h1 { font-weight: 600; font-size: 80px; line-height: 1.05; letter-spacing: -0.035em; color: #ecedf0; }
   .role { margin-top: 18px; font-weight: 500; font-size: 42px; letter-spacing: -0.02em; color: #8689e9; }
-  .stack { margin-top: 36px; font-weight: 400; font-size: 27px; letter-spacing: -0.005em; color: #9b9da6; }
+  .stack { margin-top: 34px; font-weight: 400; font-size: 27px; letter-spacing: -0.005em; color: #9b9da6; }
+  .stack + .stack { margin-top: 10px; }
   .stack span { color: #63656e; padding: 0 10px; }
 </style></head>
 <body>
@@ -44,8 +45,9 @@ const html = `<!doctype html>
   <div class="card">
     <div class="badge">DK</div>
     <h1>Dzmitry Kandratsenka</h1>
-    <div class="role">Product engineer</div>
-    <div class="stack">Frontend<span>·</span>Fullstack<span>·</span>AI</div>
+    <div class="role">Principal Product Engineer</div>
+    <div class="stack">React<span>·</span>TypeScript<span>·</span>Node.js</div>
+    <div class="stack">ex-Microsoft<span>·</span>ex-Reddit</div>
   </div>
 </body></html>`;
 

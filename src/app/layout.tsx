@@ -11,16 +11,16 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', dis
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profile.name} · Principal Product Engineer`,
+    default: `${profile.name} · Principal Software Engineer`,
     template: `%s · ${profile.name}`,
   },
   description:
-    'Principal Product Engineer: React, TypeScript, Node.js and AI agent systems that ship production software. Ex-Microsoft, ex-Reddit.',
+    'Principal Software Engineer: React, TypeScript, Node.js and AI agent systems that ship production software. Ex-Microsoft, ex-Reddit.',
   openGraph: {
     type: 'website',
-    title: `${profile.name} · Principal Product Engineer`,
+    title: `${profile.name} · Principal Software Engineer`,
     description:
-      'Principal Product Engineer: React, TypeScript, Node.js, AI agent workflows. Ex-Microsoft, ex-Reddit. Case studies, experience and CV.',
+      'Principal Software Engineer: React, TypeScript, Node.js, AI agent workflows. Ex-Microsoft, ex-Reddit. Case studies, experience and CV.',
     url: SITE_URL,
     images: [shareImage],
   },

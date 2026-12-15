@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'profile',
     title: `${profile.name} · CV`,
-    description: 'Principal Product Engineer: frontend, fullstack, AI. Experience, skills and education.',
+    description: 'Principal Software Engineer: frontend, fullstack, AI. Experience, skills and education.',
     url: '/cv/',
     images: [shareImage],
   },

@@ -41,7 +41,7 @@ const html = `<!doctype html>
   .net { position: absolute; left: 0; top: 0; }
   .text { position: absolute; left: 580px; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; }
   .name { font-size: 17px; font-weight: 700; letter-spacing: 0.08em; color: #aab0c4; }
-  h1 { margin-top: 12px; font-size: 60px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap; }
+  h1 { margin-top: 12px; font-size: 58px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap; }
   .sub { margin-top: 12px; font-size: 25px; color: #d4d8e4; letter-spacing: 0.005em; }
   .bar { margin-top: 22px; width: 56px; height: 5px; border-radius: 3px; background: #7c6cf0; }
   .chips { margin-top: 22px; display: flex; gap: 10px; }
@@ -57,7 +57,7 @@ const html = `<!doctype html>
   <div class="net">${svg}</div>
   <div class="text">
     <div class="name">DZMITRY KANDRATSENKA</div>
-    <h1>Principal Product Engineer</h1>
+    <h1>Principal Software Engineer</h1>
     <div class="sub">Building scalable products &amp; engineering systems.</div>
     <div class="bar"></div>
     <div class="chips"><span>Frontend</span><span>Full-stack</span><span>Architecture</span><span>AI-assisted development</span></div>

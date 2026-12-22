@@ -7,6 +7,7 @@
   --cv-teal: #3d9a9b;
   --cv-teal-light: #a3d3d2;
   --cv-chip: #b3b8c0;
+  --cv-line: #cdd2d9;
   --cv-text: #1f2328;
   --cv-muted: #8a8f97;
   --side-w: 57mm;
@@ -14,6 +15,14 @@
   --stripe: 1.6mm;
   --main-l: 73mm;
   --main-r: 9mm;
+  /* Timeline: badge, line and dots all centre on --tl-axis. Whole, even
+     pixels, so they stay concentric at any screen density. */
+  --tl-axis: -6px;
+  --tl-text: 20px;
+  --tl-badge: 32px;
+  --tl-line: 2px;
+  --tl-dot: 10px;
+  --tl-halo: 3px;
   font-family: var(--font-roboto), Roboto, Helvetica, Arial, sans-serif;
   color: var(--cv-text);
   background: #e9eaed;
@@ -264,8 +273,8 @@
 .cv-mhead {
   display: flex;
   align-items: center;
-  gap: 3.5mm;
-  margin: 2mm 0 0 -6.2mm;
+  gap: calc(var(--tl-text) - var(--tl-axis) - var(--tl-badge) / 2);
+  margin: 2mm 0 0 calc(var(--tl-axis) - var(--tl-badge) / 2);
   break-after: avoid;
 }
 .cv-mhead h2 {
@@ -279,8 +288,8 @@
 .cv-badge-dark {
   display: grid;
   place-items: center;
-  width: 9.5mm;
-  height: 9.5mm;
+  width: var(--tl-badge);
+  height: var(--tl-badge);
   border-radius: 50%;
   background: var(--cv-slate);
   color: #fff;
@@ -291,12 +300,55 @@
   height: 5mm;
 }
 
-/* Entries hang off a thin vertical line, each marked by a teal dot. */
+/* Entries hang off a thin vertical line, each marked by a teal dot level
+   with its title. A section with one entry gets neither. The line is a
+   border, and the dot belongs to the title block, which never breaks, so
+   both survive an entry that splits across printed pages. */
 .cv-entry {
+  --pad-top: 8px;
+  margin-left: calc(var(--tl-axis) - var(--tl-line) / 2);
+  padding: var(--pad-top) 0 2.6mm calc(var(--tl-text) - var(--tl-axis) - var(--tl-line) / 2);
+  border-left: var(--tl-line) solid var(--cv-line);
+}
+/* The first line starts just clear of the section badge. */
+.cv-mhead + .cv-entry {
+  --pad-top: 5px;
+  margin-top: var(--tl-halo);
+}
+.cv-entry-head {
+  --dot-y: 11px; /* centre of the title's first line */
+  --dot-box: calc(var(--tl-dot) + 2 * var(--tl-halo));
   position: relative;
-  padding: 2mm 0 2.6mm 5.5mm;
-  margin-left: -1.6mm;
-  border-left: 0.3mm solid var(--cv-ink);
+}
+/* The white halo keeps the line from touching the dot. */
+.cv-entry-head::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--dot-box);
+  height: var(--dot-box);
+  left: calc(var(--tl-axis) - var(--tl-text) - var(--dot-box) / 2);
+  top: calc(var(--dot-y) - var(--dot-box) / 2);
+  border: var(--tl-halo) solid #fff;
+  border-radius: 50%;
+  background: var(--cv-teal) padding-box;
+}
+/* The last entry's line stops at its dot. */
+.cv-entry:last-child {
+  border-left-color: transparent;
+}
+.cv-entry:last-child .cv-entry-head::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--tl-axis) - var(--tl-text) - var(--tl-line) / 2);
+  top: calc(-1 * var(--pad-top));
+  width: var(--tl-line);
+  height: calc(var(--pad-top) + var(--dot-y));
+  background: var(--cv-line);
+}
+.cv-mhead + .cv-entry:last-child .cv-entry-head::before,
+.cv-mhead + .cv-entry:last-child .cv-entry-head::after {
+  content: none;
 }
 /* Long entries may break across pages, but never inside a bullet or
    between a job's title block and its first lines. */
@@ -307,30 +359,8 @@
 .cv-entry-head {
   break-after: avoid;
 }
-.cv-entry:last-child {
-  border-left-color: transparent;
-}
-/* The last entry in a section still gets the line, down to its dot. */
-.cv-entry:last-child::before {
-  content: '';
-  position: absolute;
-  left: -0.3mm;
-  top: 0;
-  width: 0.3mm;
-  height: 5.6mm;
-  background: var(--cv-ink);
-}
 .cv-entry-edu {
   padding-bottom: 6mm;
-}
-.cv-dot {
-  position: absolute;
-  left: -1.35mm;
-  top: 4.4mm;
-  width: 2.4mm;
-  height: 2.4mm;
-  border-radius: 50%;
-  background: var(--cv-teal);
 }
 .cv-entry h3 {
   margin: 0;
@@ -447,6 +477,9 @@
 @media screen and (max-width: 820px) {
   /* Phones get a readable single column instead of a shrunken A4 sheet. */
   .cv-root {
+    --tl-axis: 14px;
+    --tl-text: 38px;
+    --tl-badge: 28px;
     padding: 64px 0 0;
     background: #fff;
   }
@@ -466,10 +499,7 @@
     padding: 24px 16px 8px;
   }
   .cv-main {
-    padding: 24px 16px 40px 22px;
-  }
-  .cv-mhead {
-    margin-left: -6px;
+    padding: 24px 16px 40px;
   }
 }
 

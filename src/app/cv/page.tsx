@@ -157,7 +157,6 @@ function Entry({
 }) {
   return (
     <div className="cv-entry">
-      <span className="cv-dot" aria-hidden />
       <div className="cv-entry-head">
         <h3>{title}</h3>
         <p className="cv-org">{org}</p>
@@ -326,15 +325,16 @@ export default function CvPage() {
           <section>
             <MainHeading icon={I.edu}>Education</MainHeading>
             <div className="cv-entry cv-entry-edu">
-              <span className="cv-dot" aria-hidden />
-              <h3>{education.degree}</h3>
-              <p className="cv-org">{education.school}</p>
-              <p className="cv-meta">
-                <span>
-                  {education.start} - {education.end}
-                </span>
-                <span>{education.location}</span>
-              </p>
+              <div className="cv-entry-head">
+                <h3>{education.degree}</h3>
+                <p className="cv-org">{education.school}</p>
+                <p className="cv-meta">
+                  <span>
+                    {education.start} - {education.end}
+                  </span>
+                  <span>{education.location}</span>
+                </p>
+              </div>
             </div>
           </section>
 

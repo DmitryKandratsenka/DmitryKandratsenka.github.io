@@ -5,10 +5,11 @@
 // Uses the installed Google Chrome when present, else Playwright's Chromium.
 import { createServer } from 'node:http';
 import { readFile, copyFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const OUT = join(ROOT, 'out');
 const FILE = 'Dzmitry-Kandratsenka-CV.pdf';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -31,7 +32,7 @@ if (pending.length) {
 
 const server = createServer(async (req, res) => {
   try {
-    let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    let p = posix.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (p.endsWith('/')) p += 'index.html';
     const body = await readFile(join(OUT, p));
     res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });

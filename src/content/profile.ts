@@ -68,13 +68,13 @@ export const experience: Role[] = [
     end: 'Present',
     location: 'Porto, Portugal',
     summary:
-      'Veterinary practice software: the Clinic Portal front end and the booking services behind it.',
+      'Veterinary practice software: the Clinic Portal front end and the booking services behind it. Monitoring with Datadog.',
     bullets: [
       'Build the Clinic Portal, a React and TypeScript monorepo of feature packages (appointments, prescriptions, medical history, insurance claims) behind a backend-for-frontend.',
       'Work across the stack on the front-of-house calendar and patient services, written in .NET on AWS Lambda.',
       'Ship UI pixel-matched to Figma, with Vitest and Testing Library coverage on every change.',
     ],
-    stack: 'React, TypeScript, Vitest, RTL, BFF, .NET, AWS Lambda, Figma',
+    stack: 'React, TypeScript, Vitest, RTL, BFF, .NET, AWS Lambda, Datadog, Figma',
   },
   {
     title: 'Senior Software Developer',
@@ -101,7 +101,7 @@ export const experience: Role[] = [
     end: '07/2025',
     location: 'Porto, Portugal',
     summary:
-      'Product Owner and Tech Lead on several projects. Micro-frontends, a front-end monorepo, a Playwright testing policy.',
+      'Product Owner and Tech Lead on several projects. Micro-frontends, a front-end monorepo, a Playwright testing policy. Error tracking with Sentry, analytics with Amplitude.',
     bullets: [
       'Acted as Product Owner and Technical Lead for multiple projects, delivered from scratch to production.',
       'Developed the micro-frontend architecture to improve scalability across the company.',
@@ -109,7 +109,7 @@ export const experience: Role[] = [
       'Introduced the Playwright automation-testing policy.',
       'Improved front-end performance with GraphQL and React Query; mentored junior to senior engineers.',
     ],
-    stack: 'React, Redux, React Query, TypeScript, Next.js, Node.js, GraphQL, Nx, Playwright, CucumberJS, MUI, Docker',
+    stack: 'React, Redux, React Query, TypeScript, Next.js, Node.js, GraphQL, Nx, Playwright, CucumberJS, MUI, Docker, Sentry, Amplitude',
   },
   {
     title: 'Principal Software Developer',
@@ -119,7 +119,7 @@ export const experience: Role[] = [
     end: '02/2023',
     location: 'Montreal, Canada',
     summary:
-      'Led 10 devs and 6 QA. Module-federation micro-frontends with one sign-in; 3 projects to production.',
+      'Led 10 devs and 6 QA. Module-federation micro-frontends with one sign-in; 3 projects to production. Monitoring with Azure Monitor / Application Insights.',
     cvContext:
       'The goal was a micro-frontend architecture that let users authenticate once across many independent applications. Code was shared through a component library built on Material UI and documented in Storybook. I led the project from scratch to production, acting as Technical Product Manager, Product Owner, Scrum Master and Technical Lead.',
     bullets: [
@@ -130,7 +130,7 @@ export const experience: Role[] = [
       'Built CI/CD pipelines on Azure DevOps; ran 3-month PI planning for the product.',
       'Automated test coverage of all supported products with Playwright and CucumberJS at 90%.',
     ],
-    stack: 'React, Redux, React Query, TypeScript, Node.js, Express, Module Federation, Nx, Playwright, CucumberJS, Azure, MUI, Storybook',
+    stack: 'React, Redux, React Query, TypeScript, Node.js, Express, Module Federation, Nx, Playwright, CucumberJS, Azure, Azure Monitor / Application Insights, MUI, Storybook',
     caseStudy: 'microsoft-micro-frontends',
   },
   {
@@ -140,7 +140,7 @@ export const experience: Role[] = [
     end: '05/2021',
     location: 'Minsk, Belarus',
     summary:
-      'Grew from developer to tech lead. Migrated a legacy ActionScript app alone, then led the move of all UIs to React.',
+      'Grew from developer to tech lead. Migrated a legacy ActionScript app alone, then led the move of all UIs to React. Monitoring with Grafana and Grafana Loki.',
     cvContext:
       'Joined as a full-stack developer (Java, Spring, JavaScript). Migrated a legacy ActionScript application to JavaScript and HTML5 on my own, then took over its team as Technical Lead and Product Owner. As a senior I led the initiative to move all of the company’s UI applications to React.',
     bullets: [
@@ -150,7 +150,7 @@ export const experience: Role[] = [
       'Led coding-style unification across all teams and wrote its documentation.',
       'Primary code reviewer; conducted technical interviews.',
     ],
-    stack: 'React, Redux, TypeScript, JavaScript, Java, Spring Boot, Node.js, Playwright, Jest, Webpack',
+    stack: 'React, Redux, TypeScript, JavaScript, Java, Spring Boot, Node.js, Playwright, Jest, Webpack, Grafana, Grafana Loki',
   },
   {
     title: 'Junior Software Developer',
@@ -189,13 +189,13 @@ export const ventures: Venture[] = [
     url: 'https://spoonbill.app',
     urlLabel: 'spoonbill.app',
     summary:
-      'Invoicing for freelancers in Germany, Austria and Switzerland, with legal e-invoices. Built and run by my agent fleet.',
+      'Invoicing for freelancers in Germany, Austria and Switzerland, with legal e-invoices. Built and run by my agent fleet. Analytics with Mixpanel and Google Analytics (GA4).',
     bullets: [
       'Designed an agent fleet of scheduled routines (developers, reviewers, designer, QA, SEO, triage) that merged 3,009 pull requests in 15 weeks.',
       'Built a shared tax engine for DE/AT/CH consumed by API, web and mobile; ZUGFeRD and XRechnung validated against EN 16931.',
       'Shipped web, landing and an iOS app (App Store, Nov 2026) from one Nx monorepo in 7 languages.',
     ],
-    stack: 'NestJS, MySQL, React, Vite, Next.js, Expo, Nx, Stripe Connect, Firebase Auth, CircleCI, Docker',
+    stack: 'NestJS, MySQL, React, Vite, Next.js, Expo, Nx, Stripe Connect, Firebase Auth, CircleCI, Docker, Mixpanel, Google Analytics (GA4)',
     caseStudy: 'spoonbill',
   },
   {
@@ -206,12 +206,12 @@ export const ventures: Venture[] = [
     url: 'https://sklad.app',
     urlLabel: 'sklad.app',
     summary:
-      'Inventory management for small businesses on iPhone, iPad, Mac and web, in 14 languages.',
+      'Inventory management for small businesses on iPhone, iPad, Mac and web, in 14 languages. Analytics with Mixpanel and Google Analytics (GA4).',
     bullets: [
       'Own the architecture from MVP to production; built the web app from scratch (Next.js, React, MUI) with Firebase Auth, Stripe and StoreKit billing.',
       'Led the migration from serverless cloud functions to a NestJS backend; MySQL schema, migrations and performance.',
     ],
-    stack: 'NestJS, TypeORM, MySQL, Next.js, React, MUI, Firebase, Stripe, SwiftUI',
+    stack: 'NestJS, TypeORM, MySQL, Next.js, React, MUI, Firebase, Stripe, SwiftUI, Mixpanel, Google Analytics (GA4)',
   },
 ];
 
